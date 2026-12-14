@@ -11,10 +11,8 @@
       --bg-card: rgba(13, 30, 58, 0.85);
       --border-glow: rgba(29, 99, 255, 0.45);
       --primary-blue: #1d63ff;
-      --primary-blue-hover: #1552db;
       --gold: #f5b921;
       --whatsapp: #25D366;
-      --whatsapp-hover: #1ebe5d;
       --text-main: #ffffff;
       --text-muted: #b0c4de;
     }
@@ -48,7 +46,6 @@
       text-align: center;
     }
 
-    /* Logo / Escudo */
     .logo-wrapper {
       width: 104px;
       height: 104px;
@@ -137,7 +134,6 @@
       margin-bottom: 22px;
     }
 
-    /* Categorías rápidas */
     .categories {
       display: flex;
       flex-wrap: wrap;
@@ -156,12 +152,18 @@
       border-radius: 8px;
     }
 
-    /* Botones de acción */
     .actions {
       display: flex;
       flex-direction: column;
       gap: 14px;
       margin-bottom: 26px;
+      min-height: 120px;
+    }
+
+    .loading-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 24px 0;
     }
 
     .btn {
@@ -207,59 +209,51 @@
       margin-top: 3px;
     }
 
-    /* Botón Catálogo */
-    .btn-catalog {
+    /* Color Azul */
+    .btn-azul {
       background: linear-gradient(135deg, #1d63ff 0%, #0f45bd 100%);
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 8px 20px rgba(29, 99, 255, 0.35);
     }
-
-    .btn-catalog:hover {
+    .btn-azul:hover {
       background: linear-gradient(135deg, #2b6eff 0%, #1450d4 100%);
       transform: translateY(-2px);
     }
-
-    .btn-catalog .btn-icon {
+    .btn-azul .btn-icon {
       background: rgba(255, 255, 255, 0.16);
     }
 
-    /* Botón WhatsApp Principal */
-    .btn-whatsapp {
+    /* Color Verde */
+    .btn-verde {
       background: linear-gradient(135deg, #25D366 0%, #17a84d 100%);
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
     }
-
-    .btn-whatsapp:hover {
+    .btn-verde:hover {
       background: linear-gradient(135deg, #2be06f 0%, #19b854 100%);
       transform: translateY(-2px);
     }
-
-    .btn-whatsapp .btn-icon {
+    .btn-verde .btn-icon {
       background: rgba(255, 255, 255, 0.18);
     }
 
-    /* Botón Secundario Asesoría */
-    .btn-secondary {
+    /* Color Dorado */
+    .btn-dorado {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(245, 185, 33, 0.45);
     }
-
-    .btn-secondary:hover {
+    .btn-dorado:hover {
       background: rgba(245, 185, 33, 0.12);
       transform: translateY(-2px);
     }
-
-    .btn-secondary .btn-icon {
+    .btn-dorado .btn-icon {
       background: rgba(245, 185, 33, 0.16);
       color: var(--gold);
     }
-
-    .btn-secondary .btn-title {
+    .btn-dorado .btn-title {
       color: var(--gold);
     }
 
-    /* Marcas */
     .brands-section {
       border-top: 1px solid rgba(255, 255, 255, 0.1);
       padding-top: 18px;
@@ -281,7 +275,6 @@
       line-height: 1.6;
     }
 
-    /* Pie de página */
     footer {
       font-size: 12px;
       color: #8ba3c7;
@@ -295,7 +288,6 @@
 </head>
 <body>
   <main class="container">
-    <!-- LOGO -->
     <div class="logo-wrapper">
       <div class="logo-inner">
         <img src="logo-btr.png" alt="Logo Comercializadora BTR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -315,7 +307,6 @@
       Gracias por visitarnos. Elige cómo quieres continuar para ver precios, disponibilidad o recibir asesoría inmediata para tu moto:
     </p>
 
-    <!-- CATEGORÍAS -->
     <div class="categories">
       <span class="cat-pill">Aceites y Lubricantes</span>
       <span class="cat-pill">Repuestos</span>
@@ -323,53 +314,10 @@
       <span class="cat-pill">Lujos</span>
     </div>
 
-    <!-- BOTONES DE ACCIÓN -->
-    <div class="actions">
-      <!-- 1. CATÁLOGO -->
-      <a href="https://btrmotossas-dev.github.io/catalogo-repuestos/" class="btn btn-catalog">
-        <div class="btn-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-          </svg>
-        </div>
-        <div class="btn-content">
-          <span class="btn-title">Ver Catálogo de Repuestos</span>
-          <span class="btn-subtitle">Explora más de 970 referencias y arma tu pedido</span>
-        </div>
-      </a>
-
-      <!-- 2. WHATSAPP GENERAL -->
-      <a href="https://wa.me/573014379520?text=Hola%20Comercializadora%20BTR%2C%20escane%C3%A9%20su%20c%C3%B3digo%20QR%20y%20quiero%20cotizar%20un%20repuesto%20o%20producto." target="_blank" rel="noopener" class="btn btn-whatsapp">
-        <div class="btn-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-        </div>
-        <div class="btn-content">
-          <span class="btn-title">Cotizar por WhatsApp</span>
-          <span class="btn-subtitle">Atención rápida y confirmación de disponibilidad</span>
-        </div>
-      </a>
-
-      <!-- 3. WHATSAPP ASESORÍA / REPUESTO ESPECÍFICO -->
-      <a href="https://wa.me/573014379520?text=Hola%20Comercializadora%20BTR%2C%20busco%20asesor%C3%ADa%20sobre%20aceites%2C%20llantas%20o%20un%20repuesto%20espec%C3%ADfico%20para%20mi%20moto." target="_blank" rel="noopener" class="btn btn-secondary">
-        <div class="btn-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </div>
-        <div class="btn-content">
-          <span class="btn-title">¿Buscas un repuesto específico?</span>
-          <span class="btn-subtitle">Escríbenos y te ayudamos a encontrarlo</span>
-        </div>
-      </a>
+    <div class="actions" id="actions-container">
+      <p class="loading-text">Cargando accesos directos...</p>
     </div>
 
-    <!-- MARCAS DE RESPALDO -->
     <section class="brands-section">
       <p class="brands-title">Trabajamos con marcas reconocidas</p>
       <p class="brands-list">
@@ -377,11 +325,121 @@
       </p>
     </section>
 
-    <!-- PIE DE PÁGINA -->
     <footer>
       <p><strong>Comercializadora BTR</strong> • Since 2026</p>
       <p>Repuestos, lubricantes y accesorios para motocicletas</p>
     </footer>
   </main>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTj4lbAiB5pBEokCUBjzt_qXknmgVkTw-FMRHIqgOFaK3jAoZipyyR83CQx6U34Ug/pub?gid=834799550&single=true&output=csv";
+
+    const ICONS = {
+      verde: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>`,
+      dorado: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
+      azul: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>`
+    };
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let current = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && next === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          row.push(current.trim());
+          current = "";
+        } else if ((char === "\n" || (char === "\r" && next === "\n")) && !inQuotes) {
+          if (char === "\r") i++;
+          row.push(current.trim());
+          rows.push(row);
+          row = [];
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+      if (current.length > 0 || row.length > 0) {
+        row.push(current.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    async function cargarEnlaces() {
+      const container = document.getElementById("actions-container");
+      try {
+        const response = await fetch(CSV_URL + "&t=" + Date.now());
+        const csvText = await response.text();
+        const rows = parseCSV(csvText);
+
+        // Buscar la fila de encabezados ("Titulo")
+        const headerIndex = rows.findIndex(r => r[0] && r[0].toLowerCase() === "titulo");
+        if (headerIndex === -1) throw new Error("Encabezados no encontrados");
+
+        const dataRows = rows.slice(headerIndex + 1);
+        const activeLinks = dataRows.filter(r => r[0] && r[2] && (r[4] || "").toLowerCase() === "activo");
+
+        if (activeLinks.length === 0) {
+          container.innerHTML = `<p class="loading-text">No hay enlaces activos en este momento.</p>`;
+          return;
+        }
+
+        container.innerHTML = "";
+        activeLinks.forEach(([titulo, subtitulo, enlace, color]) => {
+          const colorKey = ["azul", "verde", "dorado"].includes((color || "").toLowerCase())
+            ? color.toLowerCase()
+            : "azul";
+
+          const a = document.createElement("a");
+          a.href = enlace;
+          a.className = `btn btn-${colorKey}`;
+          if (enlace.startsWith("http")) {
+            a.target = "_blank";
+            a.rel = "noopener";
+          }
+
+          a.innerHTML = `
+            <div class="btn-icon">${ICONS[colorKey]}</div>
+            <div class="btn-content">
+              <span class="btn-title">${titulo}</span>
+              ${subtitulo ? `<span class="btn-subtitle">${subtitulo}</span>` : ""}
+            </div>
+          `;
+          container.appendChild(a);
+        });
+      } catch (err) {
+        container.innerHTML = `
+          <a href="https://btrmotossas-dev.github.io/catalogo-repuestos/" class="btn btn-azul">
+            <div class="btn-icon">${ICONS.azul}</div>
+            <div class="btn-content">
+              <span class="btn-title">Ver Catálogo de Repuestos</span>
+              <span class="btn-subtitle">Explora nuestro catálogo digital</span>
+            </div>
+          </a>
+          <a href="https://wa.me/573014379520" target="_blank" rel="noopener" class="btn btn-verde">
+            <div class="btn-icon">${ICONS.verde}</div>
+            <div class="btn-content">
+              <span class="btn-title">Cotizar por WhatsApp</span>
+              <span class="btn-subtitle">Atención directa</span>
+            </div>
+          </a>
+        `;
+      }
+    }
+
+    cargarEnlaces();
+  </script>
 </body>
 </html>
