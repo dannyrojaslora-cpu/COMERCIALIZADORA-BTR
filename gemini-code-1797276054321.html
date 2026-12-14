@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comercializadora BTR | Repuestos, Aceites y Lujos para Motos</title>
+  <meta name="description" content="Bienvenido a Comercializadora BTR. Explora nuestro catálogo de repuestos, aceites, llantas y lujos o cotiza directo por WhatsApp." />
+  <style>
+    :root {
+      --bg-dark: #071326;
+      --bg-card: rgba(13, 30, 58, 0.85);
+      --border-glow: rgba(29, 99, 255, 0.45);
+      --primary-blue: #1d63ff;
+      --primary-blue-hover: #1552db;
+      --gold: #f5b921;
+      --whatsapp: #25D366;
+      --whatsapp-hover: #1ebe5d;
+      --text-main: #ffffff;
+      --text-muted: #b0c4de;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #102a54 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(29, 99, 255, 0.15);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    /* Logo / Escudo */
+    .logo-wrapper {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--gold));
+      box-shadow: 0 0 20px rgba(29, 99, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: #09172e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-fallback-top {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #6ea8fe;
+    }
+
+    .logo-fallback-main {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .logo-fallback-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .badge-since {
+      display: inline-block;
+      background: rgba(245, 185, 33, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .tagline {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .welcome-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    /* Categorías rápidas */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .cat-pill {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2ecff;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    /* Botones de acción */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      padding: 15px 18px;
+      border-radius: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      text-align: left;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .btn-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .btn-subtitle {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 3px;
+    }
+
+    /* Botón Catálogo */
+    .btn-catalog {
+      background: linear-gradient(135deg, #1d63ff 0%, #0f45bd 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(29, 99, 255, 0.35);
+    }
+
+    .btn-catalog:hover {
+      background: linear-gradient(135deg, #2b6eff 0%, #1450d4 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-catalog .btn-icon {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Botón WhatsApp Principal */
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #17a84d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      background: linear-gradient(135deg, #2be06f 0%, #19b854 100%);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp .btn-icon {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Botón Secundario Asesoría */
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 185, 33, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 185, 33, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary .btn-icon {
+      background: rgba(245, 185, 33, 0.16);
+      color: var(--gold);
+    }
+
+    .btn-secondary .btn-title {
+      color: var(--gold);
+    }
+
+    /* Marcas */
+    .brands-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 18px;
+      margin-bottom: 18px;
+    }
+
+    .brands-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .brands-list {
+      font-size: 12px;
+      font-weight: 600;
+      color: #dce8ff;
+      line-height: 1.6;
+    }
+
+    /* Pie de página */
+    footer {
+      font-size: 12px;
+      color: #8ba3c7;
+      line-height: 1.5;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- LOGO -->
+    <div class="logo-wrapper">
+      <div class="logo-inner">
+        <img src="logo-btr.png" alt="Logo Comercializadora BTR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none; flex-direction:column; align-items:center;">
+          <span class="logo-fallback-top">BTR MOTOS</span>
+          <span class="logo-fallback-main">BTR</span>
+          <span class="logo-fallback-sub">SINCE 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="badge-since">¡Bienvenido a nuestro canal directo!</span>
+    <h1>COMERCIALIZADORA BTR</h1>
+    <p class="tagline">Todo lo mejor lo encuentras en un solo lugar</p>
+
+    <p class="welcome-text">
+      Gracias por visitarnos. Elige cómo quieres continuar para ver precios, disponibilidad o recibir asesoría inmediata para tu moto:
+    </p>
+
+    <!-- CATEGORÍAS -->
+    <div class="categories">
+      <span class="cat-pill">Aceites y Lubricantes</span>
+      <span class="cat-pill">Repuestos</span>
+      <span class="cat-pill">Llantas y Neumáticos</span>
+      <span class="cat-pill">Lujos</span>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN -->
+    <div class="actions">
+      <!-- 1. CATÁLOGO -->
+      <a href="https://btrmotossas-dev.github.io/catalogo-repuestos/" class="btn btn-catalog">
+        <div class="btn-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </div>
+        <div class="btn-content">
+          <span class="btn-title">Ver Catálogo de Repuestos</span>
+          <span class="btn-subtitle">Explora más de 970 referencias y arma tu pedido</span>
+        </div>
+      </a>
+
+      <!-- 2. WHATSAPP GENERAL -->
+      <a href="https://wa.me/573014379520?text=Hola%20Comercializadora%20BTR%2C%20escane%C3%A9%20su%20c%C3%B3digo%20QR%20y%20quiero%20cotizar%20un%20repuesto%20o%20producto." target="_blank" rel="noopener" class="btn btn-whatsapp">
+        <div class="btn-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </div>
+        <div class="btn-content">
+          <span class="btn-title">Cotizar por WhatsApp</span>
+          <span class="btn-subtitle">Atención rápida y confirmación de disponibilidad</span>
+        </div>
+      </a>
+
+      <!-- 3. WHATSAPP ASESORÍA / REPUESTO ESPECÍFICO -->
+      <a href="https://wa.me/573014379520?text=Hola%20Comercializadora%20BTR%2C%20busco%20asesor%C3%ADa%20sobre%20aceites%2C%20llantas%20o%20un%20repuesto%20espec%C3%ADfico%20para%20mi%20moto." target="_blank" rel="noopener" class="btn btn-secondary">
+        <div class="btn-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <div class="btn-content">
+          <span class="btn-title">¿Buscas un repuesto específico?</span>
+          <span class="btn-subtitle">Escríbenos y te ayudamos a encontrarlo</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- MARCAS DE RESPALDO -->
+    <section class="brands-section">
+      <p class="brands-title">Trabajamos con marcas reconocidas</p>
+      <p class="brands-list">
+        Motul • Castrol • Yamalube • Mobil • Shell Advance • Chevron • Repsol • Terpel • Hero • Honda
+      </p>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+      <p><strong>Comercializadora BTR</strong> • Since 2026</p>
+      <p>Repuestos, lubricantes y accesorios para motocicletas</p>
+    </footer>
+  </main>
+</body>
+</html>
